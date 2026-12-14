@@ -106,6 +106,9 @@ package compatibility and release policy also belong to implementations.
 Authoring recipes and named renderer observations are informative. SVG owns layout and appearance;
 successful SVT conformance does not certify font availability, resource loading or identical pixels.
 
+See [newline handling and escaping](substitution.md#newline-handling-and-escaping-informative) for
+the difference between preserving a line feed and drawing a second line.
+
 ## Detailed contracts
 
 The contracts are specified in these focused references:
