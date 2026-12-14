@@ -52,6 +52,26 @@ require a mutable tree, cloning strategy or particular XML serialization library
 must respect text versus attribute context; XML 1.0 forbidden characters are not made legal by
 escaping.
 
+## Newline handling and escaping (informative)
+
+A text replacement carries the characters supplied by the caller. A line feed (U+000A) remains a
+line feed. A backslash (U+005C) followed by n (U+006E) remains two characters. For example, a JSON
+parser decodes `"North\nSouth"` to text containing a line feed and `"North\\nSouth"` to text
+containing a literal backslash and n. Substitution applies no further escape decoding. XML escaping
+preserves these values when the output is parsed again.
+
+SVG controls the appearance of the result. In a macOS test of the same SVG text with a line feed,
+Firefox 159.0 drew two lines with `white-space: pre`, `pre-line` and `pre-wrap`. Chromium
+159.0.8154.6 and WebKit 27.2 drew one. All three drew one line with `normal` and two with explicitly
+positioned `tspan` elements. For predictable placement, give each line its own positioned text
+target and key.
+
+**Watch this space.** [SVG 2 §11.6.1](https://www.w3.org/TR/SVG2/text.html#TextLayoutPreMultiline)
+describes forced breaks for `pre` and `pre-line`.
+[SVG 2 whitespace handling](https://www.w3.org/TR/SVG2/text.html#TextWhiteSpace) uses the
+[CSS Text rules](https://www.w3.org/TR/css-text-3/#white-space-property) for `pre-wrap`. Check the
+final renderer when its version changes.
+
 ## Implementation policy
 
 Diagnostics, assignment-validation order, duplicate/unknown-key policies, recovery, input ownership,
